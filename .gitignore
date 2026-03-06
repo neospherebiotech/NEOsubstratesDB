@@ -1,0 +1,9 @@
+setup
+setup/*
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+_.new.png
+restart.txt
+app_cache
