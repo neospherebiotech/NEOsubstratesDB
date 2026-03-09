@@ -79,10 +79,9 @@ paper.data <- paper.data %>%
   dplyr::mutate(`Adjusted.p-value.-log10(Ubiqutinomics)` = pmin(-log10(`Adjusted.p-value.(Ubiqutinomics)`), 20),
                 `Adjusted.p-value.-log10(Proteomics)` = pmin(-log10(`Adjusted.p-value.(Proteomics)`), 20),
                 `G-loop.-.Petzold.et.al` = dplyr::case_when(is.na(`G-loop.-.Petzold.et.al`) ~ "",
-                                                            .default = `G-loop.-.Petzold.et.al`),
-                `Reference(s)` = dplyr::case_when(is.na(`Reference(s)`) ~ "",
-                                                            .default = `Reference(s)`)) %>% 
+                                                            .default = `G-loop.-.Petzold.et.al`)) %>% 
   dplyr::rename(gene = Gene) %>% 
+  dplyr::select(-`Reference(s)`, -`Neosubstrate.category`) %>% 
   dplyr::mutate(compounds = stringr::str_count(Compound.IDs, pattern = " & ")+1) %>% 
   dplyr::relocate(compounds, .after = gene)
 
