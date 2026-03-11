@@ -15,7 +15,7 @@ shiny.app.name <- "NEOsubstratesDB"
 # the following variables control the default parameters of the app #
 
 
-paper.link <- 'todo biorxriv link'
+paper.link <- 'https://www.biorxiv.org/content/10.64898/2026.03.08.710269v1'
 
 
 ## NEOsphere bslib theme =======================================================
