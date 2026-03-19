@@ -20,7 +20,7 @@ ui <- function(request){
       
       id = "tabs",
       
-      collapsible = TRUE,
+      navbar_options = bslib::navbar_options(collapsible = TRUE),
       
       fillable = FALSE, # to ensure all volcano plot cards get the space they need
       fillable_mobile = FALSE,

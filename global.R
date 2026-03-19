@@ -93,25 +93,7 @@ cmpds.data.screening <- arrow::read_parquet("data/cmpds_data_screening_plates.pa
 
 
 # load plates meta data from Table SY
-plates.meta.data <- read.excel.table(file = file.path("data/10022026_OverviewExperiments_subset.xlsx"))
-
-plates.meta.data <- plates.meta.data %>% 
-  dplyr::rename(
-    condition = ID,
-    plate.id.screening = Screening.Plate.Id,
-    plate.id.HEK.CRBN.GSPT1.6h = `HEK_CRBN_GSPT1-6h`,
-    plate.id.HEK.CRBN.GSPT1.6h.MLN = `HEK_CRBN_GSPT1-6h_MLN`,
-    plate.id.HEK.CRBN.KO.24h = `HEK_CRBN_KO-24h`, 
-    plate.id.HEK.6h = `HEK-6h`,
-    plate.id.HEK.24h = `HEK-24h`, 
-    plate.id.HEK.CRBN.24h = `HEK_CRBN-24h`, 
-    plate.id.HEK.CRBN.6h = `HEK_CRBN-6h`, 
-    plate.id.HEK.CRBN.6h.MLN = `HEK_CRBN-6h_MLN`
-  ) %>% 
-  dplyr::filter(!grepl("excl", Comment_targetSelection)) %>% 
-  dplyr::mutate(condition = apply.cmpd.name.strip(condition))
-
-names(plates.meta.data) <- tolower(names(plates.meta.data))
+plates.meta.data <- arrow::read_parquet(file = file.path("data", "overview_experiments_subset.parquet")) #%>% as.data.frame()
 
 # todo check: plate.short.names still required in the end?
 plate.short.names <- data.frame(original.id = sort(screening.plate.ids)) %>% 
