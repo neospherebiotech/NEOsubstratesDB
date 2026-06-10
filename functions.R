@@ -71,7 +71,7 @@ load.proteomics.data <- function(cmpds = NULL, analysis.path, complete.path = TR
 load.ubiquitinomics.data <- function(analysis.path, cmpds = NULL, complete.path = TRUE, intensity.report = FALSE) {
   
   all.path <- file.path(data.path, c("ubiquitinomics_testing_part001.parquet",
-                                     "ubiquitinomics_testing_part001.parquet"))
+                                     "ubiquitinomics_testing_part002.parquet"))
   
   existing.path <- all.path[file.exists(all.path)]
   

@@ -9,6 +9,9 @@
 #
 # function arguments link to ui.R (containing the user interface) and server.R (containing the computation) #
 
+source("global.R")
+source("ui-definition.R") # renamed from ui.R to satisfy shintest2
+source("server-definition.R") # renamed from server.R to satisfy shintest2
 
 shiny::shinyApp(ui = ui, server = server)
 
