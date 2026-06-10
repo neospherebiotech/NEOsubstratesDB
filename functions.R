@@ -611,11 +611,22 @@ plot.download.module.server <- function(id, reactive.vals, ...){
         
         gg <- reactive.vals$ggplot.obj
         
-        ggplot2::ggsave(plot = gg, filename = file, 
-                        width = input$download.width,
-                        height = input$download.height, 
-                        units = "in",
-                        ...)
+        device <- switch(input$download.file.type,
+                         "png"  = ragg::agg_png,
+                         "jpeg" = ragg::agg_jpeg,
+                         "svg"  = svglite::svglite,  # ragg doesn't do SVG
+                         NULL   # fallback: let ggsave infer (e.g. pdf)
+        )
+        
+        ggplot2::ggsave(
+          plot     = gg,
+          filename = file,
+          width    = input$download.width,
+          height   = input$download.height,
+          units    = "in",
+          device   = device,
+          ...
+        )
           
       }
     )
